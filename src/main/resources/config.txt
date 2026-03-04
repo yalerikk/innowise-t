@@ -1,0 +1,10 @@
+# Library configuration
+BOOKS:
+Book1 2
+Book2 2
+Book3 1
+
+READERS:
+Alice Book1,Book2 2
+Bob Book2,Book3 2
+Charlie Book1,Book3 2

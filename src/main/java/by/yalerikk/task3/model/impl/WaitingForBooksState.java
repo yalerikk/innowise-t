@@ -1,7 +1,7 @@
 package by.yalerikk.task3.model.impl;
 
 import by.yalerikk.task3.exception.ProjectException;
-import by.yalerikk.task3.model.Reader;
+import by.yalerikk.task3.model.BookReader;
 import by.yalerikk.task3.model.ReaderState;
 import by.yalerikk.task3.service.Library;
 import org.apache.logging.log4j.LogManager;
@@ -11,7 +11,7 @@ public class WaitingForBooksState implements ReaderState {
     private static final Logger LOGGER = LogManager.getLogger(WaitingForBooksState.class);
 
     @Override
-    public void handle(Reader reader) throws ProjectException, InterruptedException {
+    public void handle(BookReader reader) throws ProjectException, InterruptedException {
         Library library = Library.getInstance();
         LOGGER.info("{} waiting for books: {}", reader.getName(), reader.getWantedBooks());
         boolean success = library.borrowBooks(reader, reader.getWantedBooks());

@@ -1,7 +1,7 @@
 package by.yalerikk.task3;
 
 import by.yalerikk.task3.exception.ProjectException;
-import by.yalerikk.task3.model.Reader;
+import by.yalerikk.task3.model.BookReader;
 import by.yalerikk.task3.util.LibraryDataLoader;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -23,7 +23,7 @@ public class Main {
             return;
         }
 
-        List<Reader> readers = LibraryDataLoader.getReaders();
+        List<BookReader> readers = LibraryDataLoader.getReaders();
         if (readers.isEmpty()) {
             LOGGER.warn("No readers to serve");
             return;

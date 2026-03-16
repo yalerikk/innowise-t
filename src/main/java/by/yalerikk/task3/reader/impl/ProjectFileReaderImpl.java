@@ -1,7 +1,7 @@
 package by.yalerikk.task3.reader.impl;
 
 import by.yalerikk.task3.exception.ProjectException;
-import by.yalerikk.task3.reader.FileReader;
+import by.yalerikk.task3.reader.ProjectFileReader;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -16,8 +16,8 @@ import java.nio.file.Paths;
 import java.util.List;
 import java.util.stream.Collectors;
 
-public class FileReaderImpl implements FileReader {
-    private static final Logger LOGGER = LogManager.getLogger(FileReaderImpl.class);
+public class ProjectFileReaderImpl implements ProjectFileReader {
+    private static final Logger LOGGER = LogManager.getLogger(ProjectFileReaderImpl.class);
 
     @Override
     public List<String> readLines(String filePath) throws ProjectException {

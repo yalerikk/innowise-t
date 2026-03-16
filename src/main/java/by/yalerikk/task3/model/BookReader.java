@@ -5,14 +5,14 @@ import by.yalerikk.task3.model.impl.WaitingForBooksState;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Reader {
+public class BookReader {
     private final String name;
     private final List<String> wantedBooks;
     private final int limit;
     private List<BookCopy> borrowedCopies;
     private ReaderState state;
 
-    public Reader(String name, List<String> wantedBooks, int limit) {
+    public BookReader(String name, List<String> wantedBooks, int limit) {
         this.name = name;
         this.wantedBooks = wantedBooks;
         this.limit = limit;

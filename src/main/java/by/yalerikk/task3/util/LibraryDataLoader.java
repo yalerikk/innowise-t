@@ -2,9 +2,9 @@ package by.yalerikk.task3.util;
 
 import by.yalerikk.task3.exception.ProjectException;
 import by.yalerikk.task3.model.BookCopy;
-import by.yalerikk.task3.model.Reader;
-import by.yalerikk.task3.reader.FileReader;
-import by.yalerikk.task3.reader.impl.FileReaderImpl;
+import by.yalerikk.task3.model.BookReader;
+import by.yalerikk.task3.reader.ProjectFileReader;
+import by.yalerikk.task3.reader.impl.ProjectFileReaderImpl;
 import by.yalerikk.task3.service.Library;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -16,10 +16,10 @@ import java.util.stream.Collectors;
 
 public class LibraryDataLoader {
     private static final Logger LOGGER = LogManager.getLogger(LibraryDataLoader.class);
-    private static final List<Reader> readers = new ArrayList<>();
+    private static final List<BookReader> readers = new ArrayList<>();
 
     public static void loadData(String filePath) throws ProjectException {
-        FileReader fileReader = new FileReaderImpl();
+        ProjectFileReader fileReader = new ProjectFileReaderImpl();
         List<String> lines = fileReader.readLines(filePath);
 
         String section = "";
@@ -80,12 +80,12 @@ public class LibraryDataLoader {
         } catch (NumberFormatException e) {
             throw new ProjectException("Invalid reader limit in line: " + line, e);
         }
-        Reader reader = new Reader(name, wantedBooks, limit);
+        BookReader reader = new BookReader(name, wantedBooks, limit);
         readers.add(reader);
         LOGGER.info("Added reader: {} wants {} limit {}", name, wantedBooks, limit);
     }
 
-    public static List<Reader> getReaders() {
+    public static List<BookReader> getReaders() {
         return readers;
     }
 }

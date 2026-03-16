@@ -1,7 +1,7 @@
 package by.yalerikk.task3.service;
 
 import by.yalerikk.task3.model.BookCopy;
-import by.yalerikk.task3.model.Reader;
+import by.yalerikk.task3.model.BookReader;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -44,7 +44,7 @@ public class Library {
         }
     }
 
-    public boolean borrowBooks(Reader reader, List<String> titles) throws InterruptedException {
+    public boolean borrowBooks(BookReader reader, List<String> titles) throws InterruptedException {
         lock.lock();
         try {
             if (titles.size() > reader.getLimit()) {
@@ -69,7 +69,7 @@ public class Library {
         }
     }
 
-    public void returnBooks(Reader reader, List<BookCopy> copies) {
+    public void returnBooks(BookReader reader, List<BookCopy> copies) {
         lock.lock();
         try {
             for (BookCopy copy : copies) {
